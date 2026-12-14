@@ -64,6 +64,14 @@ Stable Commons page IDs make rewrites idempotent. The checkpoint under `.state/`
 stores the MediaWiki continuation token only after a complete API page is
 written, so an interrupted page is safely replayed.
 
+## Verifying changes
+
+Run `uv run pytest` after `uv sync` and `npm test` after `npm install`.
+Check that FastAPI and the Worker issue the same image-column Embed query
+and return the gateway timing. Delete disposable scratch namespaces after
+live checks. Keep credentials in ignored `.env` and `.dev.vars` files.
+Build container images with Depot and publish them to ECR.
+
 ## Production
 
 `src/worker.js` is the production backend. It injects `LAYER_API_KEY`
